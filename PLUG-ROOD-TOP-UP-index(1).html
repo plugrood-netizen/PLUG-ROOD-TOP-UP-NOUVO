@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152e">
+<title>PLUG-ROOD TOP-UP | Sèvis dijital</title>
+<style>
+:root{--bg:#07152e;--panel:#102344;--gold:#f4c75e;--text:#f7f8fc;--muted:#aebbd0;--line:#294064;--green:#20bd72}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#07152e,#0b1d3b 55%,#07152e);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line);background:#081832}
+.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:23px}.sub{color:var(--muted);font-size:13px;margin-top:7px}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px}nav a{color:#fff;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:20px;font-size:13px}
+main{max-width:1100px;margin:auto;padding:16px}.hero{padding:22px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#10284b,#142b4b);margin:8px 0 20px}
+h1{font-size:25px;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.5;margin:0}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}
+.logo{height:92px;border-radius:12px;background:linear-gradient(145deg,#1c3a63,#0a1730);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold);font-size:20px;font-weight:900;letter-spacing:.4px;margin-bottom:11px;border:1px solid #355078}
+.card h3{font-size:15px;margin:0 0 6px}.price{font-weight:700;color:var(--gold);font-size:14px;min-height:35px}.card button,.btn{border:0;background:var(--gold);color:#15223a;font-weight:800;border-radius:10px;padding:10px 12px;width:100%;margin-top:9px;cursor:pointer}
+input,select{width:100%;padding:11px;border:1px solid var(--line);background:#081832;color:#fff;border-radius:9px;margin:6px 0 10px;font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.gold{color:var(--gold);font-weight:800}
+.cart-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.remove{background:#8d3444;color:#fff;border:0;border-radius:7px;padding:6px 9px}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:12px}
+a.whatsapp{display:block;background:var(--green);color:#062b1b;text-decoration:none;text-align:center;padding:13px;border-radius:11px;font-weight:900;margin-top:10px}
+@media(min-width:700px){.hero{padding:30px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">PLUG-ROOD TOP-UP</div>
+ <div class="sub">Sèvis dijital • Rechaj • Gaming • Kat kado</div>
+</header>
+<nav><a href="#services">Sèvis</a><a href="#calcul">Kalkilatè</a><a href="#panier">Panier</a><a href="#assistance">Asistans</a></nav>
+<main>
+<section class="hero">
+ <h1>Byenveni sou PLUG-ROOD TOP-UP</h1>
+ <p>Chwazi sèvis ou bezwen an, ajoute l nan panier ou, epi voye kòmand ou sou WhatsApp. Pou sèvis ki gen pri prive, kontakte nou pou pri a.</p>
+</section>
+<div class="section-title" id="services"><h2>Sèvis nou yo</h2><span class="muted">Pri an GDS</span></div>
+<div class="grid" id="products"></div>
+
+<section id="calcul">
+ <div class="section-title"><h2>Kalkilatè USD → GDS</h2></div>
+ <div class="panel">
+  <label for="usd">Antre montan an an dola (USD)</label>
+  <input id="usd" type="number" min="0" step="0.01" placeholder="Egzanp: 10" oninput="calculate()">
+  <label for="rateType">Sèvis la</label>
+  <select id="rateType" onchange="calculate()"><option value="165">Wise — 165 GDS / USD</option><option value="165">Gift Card — 165 GDS / USD</option><option value="165">eFootball — 165 GDS / USD</option></select>
+  <div class="row"><span>Montan an an GDS</span><span class="gold" id="result">0 GDS</span></div>
+  <p class="small">Kalkil sa a sèvi ak to 165 GDS pou 1 USD jan PLUG-ROOD TOP-UP te bay la. Pa gen frè adisyonèl ki ajoute nan kalkil sa a.</p>
+ </div>
+</section>
+
+<section id="panier">
+ <div class="section-title"><h2>Panier mwen</h2><span class="muted" id="count">0 atik</span></div>
+ <div class="panel"><div id="cart"><p class="muted">Panier ou vid pou kounye a.</p></div>
+ <div class="row"><strong>Total</strong><strong class="gold" id="total">0 GDS</strong></div>
+ <label for="customer">Non kliyan (opsyonèl)</label><input id="customer" placeholder="Non ou">
+ <label for="notes">Nòt / detay kòmand (opsyonèl)</label><input id="notes" placeholder="Egzanp: Player ID, montan, elatriye">
+ <a class="whatsapp" id="order" href="https://wa.me/50940772544" target="_blank" rel="noopener">Voye kòmand sou WhatsApp</a>
+ </div>
+</section>
+
+<section id="assistance">
+ <div class="section-title"><h2>Asistans</h2></div>
+ <div class="panel">
+  <p>Ou bezwen èd oswa ou vle konnen pri yon sèvis? Kontakte PLUG-ROOD TOP-UP dirèkteman.</p>
+  <p class="gold">WhatsApp: +509 4077 2544</p>
+  <a class="whatsapp" href="https://wa.me/50940772544?text=Bonjou%20PLUG-ROOD%20TOP-UP%2C%20mwen%20bezwen%20asistans." target="_blank" rel="noopener">Kontakte nou sou WhatsApp</a>
+ </div>
+</section>
+<section>
+ <div class="section-title"><h2>Peman</h2></div>
+ <div class="panel">
+  <p><strong>NatCash:</strong> 4077-2544 — NORVIL RONALDSON</p>
+  <p><strong>MonCash:</strong> 37539603 — Ismana Louis</p>
+  <p class="small">Tanpri kontakte nou sou WhatsApp pou resevwa enstriksyon peman epi pou konfimasyon. Sit sa a poko konekte ak yon sistèm ki verifye tranzaksyon oswa ki kredite yon bous otomatikman.</p>
+ </div>
+</section>
+</main>
+<footer>© 2026 PLUG-ROOD TOP-UP. Tout dwa rezève.</footer>
+<script>
+const products=[
+ {name:"Méru",price:0,desc:"$5 = 825 GDS • $10 = 1,650 GDS • $20 = 3,300 GDS",display:"5$ = 825 GDS • 10$ = 1,650 GDS • 20$ = 3,300 GDS"},
+ {name:"Netflix",price:400,desc:"1 mwa = 400 GDS; 3 mwa = 1,250 GDS; 6 mwa = 2,250 GDS",display:"1 mwa: 400 GDS • 3 mwa: 1,250 GDS • 6 mwa: 2,250 GDS"},
+ {name:"Free Fire",price:200,desc:"110 diamonds = 200 GDS; 341 diamonds = 500 GDS",display:"110 💎: 200 GDS • 341 💎: 500 GDS"},
+ {name:"BOOYAH PASS",price:700,desc:"BOOYAH PASS — 700 GDS. Voye Player ID nan nòt kòmand lan.",display:"700 GDS"},
+ {name:"Wise",price:0,desc:"To: 165 GDS / USD",display:"To: 165 GDS / USD"},
+ {name:"Apple Gift Card",price:0,desc:"To: 165 GDS / USD",display:"To: 165 GDS / USD"},
+ {name:"Google Play Gift Card",price:0,desc:"To: 165 GDS / USD",display:"To: 165 GDS / USD"},
+ {name:"eFootball",price:0,desc:"To: 165 GDS / USD",display:"To: 165 GDS / USD"},
+ {name:"DLS Accounts",price:0,desc:"Pri prive — kontakte nou",display:"Pri prive"},
+ {name:"TikTok",price:0,desc:"Pri prive — kontakte nou",display:"Pri prive"},
+ {name:"Gift Card",price:0,desc:"Kontakte nou pou pri",display:"Kontakte nou pou pri"},
+ {name:"PayPal Recharge",price:0,desc:"Kontakte nou pou verifye to ak frè anvan kòmand",display:"Kontakte nou pou pri"}
+];
+let cart=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("products").innerHTML=products.map((p,i)=>`<article class="card"><div class="logo">${esc(p.name)}</div><h3>${esc(p.name)}</h3><div class="price">${esc(p.display)}</div><button onclick="add(${i})">Ajoute nan panier</button></article>`).join("");
+function add(i){cart.push(i);renderCart();}
+function removeAt(n){cart.splice(n,1);renderCart();}
+function renderCart(){
+ const el=document.getElementById("cart");let sum=0;
+ if(!cart.length){el.innerHTML='<p class="muted">Panier ou vid pou kounye a.</p>';}
+ else{el.innerHTML=cart.map((i,n)=>{let p=products[i];sum+=p.price;return `<div class="cart-item"><div><strong>${esc(p.name)}</strong><div class="small">${esc(p.desc)}</div></div><button class="remove" onclick="removeAt(${n})">Retire</button></div>`}).join("");}
+ document.getElementById("total").textContent=sum.toLocaleString("en-US")+" GDS";
+ document.getElementById("count").textContent=cart.length+" atik";
+ const lines=cart.map(i=>products[i].name+" — "+products[i].desc).join("%0A");
+ const name=encodeURIComponent(document.getElementById("customer").value);
+ const notes=encodeURIComponent(document.getElementById("notes").value);
+ document.getElementById("order").href="https://wa.me/50940772544?text="+encodeURIComponent("Bonjou PLUG-ROOD TOP-UP, mwen vle kòmande:%0A".replace("%0A","\n"))+encodeURIComponent(lines)+"%0ANon: "+name+"%0ANòt: "+notes+"%0ATotal pri ki deja fikse: "+sum+" GDS";
+}
+function calculate(){let v=parseFloat(document.getElementById("usd").value)||0;let r=parseFloat(document.getElementById("rateType").value)||165;document.getElementById("result").textContent=(v*r).toLocaleString("en-US",{maximumFractionDigits:2})+" GDS";}
+document.getElementById("customer").addEventListener("input",renderCart);
+document.getElementById("notes").addEventListener("input",renderCart);
+renderCart();
+</script>
+</body>
+</html>
